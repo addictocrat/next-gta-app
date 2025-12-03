@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Payload Website Template
 
 This is the official [Payload Website Template](https://github.com/payloadcms/payload/blob/main/templates/website). Use it to power websites, blogs, or portfolios from small to enterprise. This repo includes a fully-working backend, enterprise-grade admin panel, and a beautifully designed, production-ready website.
@@ -319,3 +320,6 @@ You can also deploy your app manually, check out the [deployment documentation](
 ## Questions
 
 If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+=======
+just trying out coderabbit pr reviews and aikido security services on this demo payload app
+>>>>>>> 253b17f1a1506b3b46f6153fc29b2ddf33d7b645
