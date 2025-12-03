@@ -25,6 +25,5 @@ export async function resetPassword({ token, password }: ResetPasswordParams): P
   }
   return {
     success: true,
-    error: 'Password reset successfully',
   }
 }

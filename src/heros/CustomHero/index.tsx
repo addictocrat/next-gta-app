@@ -8,6 +8,8 @@ import { CMSLink } from '@/components/Link'
 import { Media } from '@/components/Media'
 import RichText from '@/components/RichText'
 
+import { Search } from '@/components/SearchPlayer'
+
 export const CustomHero: React.FC<Page['hero']> = ({ links, media, richText }) => {
   const { setHeaderTheme } = useHeaderTheme()
 
@@ -31,6 +33,7 @@ export const CustomHero: React.FC<Page['hero']> = ({ links, media, richText }) =
       >
         <div className="max-w-[36.5rem] md:text-center">
           {richText && <RichText className="mb-6" data={richText} enableGutter={false} />}
+
           {Array.isArray(links) && links.length > 0 && (
             <ul className="flex md:justify-center gap-4">
               {links.map(({ link }, i) => {
@@ -42,6 +45,7 @@ export const CustomHero: React.FC<Page['hero']> = ({ links, media, richText }) =
               })}
             </ul>
           )}
+          <Search />
         </div>
       </div>
       <div className="min-h-[80vh] select-none">

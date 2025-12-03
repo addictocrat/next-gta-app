@@ -42,7 +42,7 @@ export default function UpdateForm({
     <form onSubmit={handleSubmit} className={`flex flex-col gap-4`}>
       <Input label="Email" name="email" type="email" defaultValue={user.email || ''} />
       <Input label="Username" name="username" type="text" defaultValue={user.username || ''} />
-      <fieldset className="flex flex-wrap gap-4 justify-around items-center">
+      {/* <fieldset className="flex flex-wrap gap-4 justify-around items-center">
         <legend>Your tier:</legend>
         {tiers && tiers.length > 0 ? (
           tiers.map((tier, i) => (
@@ -64,7 +64,7 @@ export default function UpdateForm({
         ) : (
           <p>No tiers available.</p>
         )}
-      </fieldset>
+      </fieldset> */}
       {error && <div className="text-red-500">{error}</div>}
       <SubmitButton loading={loading} text="Save Changes" />
     </form>

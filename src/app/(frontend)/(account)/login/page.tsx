@@ -20,7 +20,7 @@ export default async function Page({
   const { message } = await searchParams
 
   return (
-    <div className="mt-4 h-100vh">
+    <div className="mt-4 h-100vh mx-4 md:mx-0">
       {message && (
         <div className="flex justify-center my-8 w-full mx-auto sm:max-w-sm lg:max-w-md">
           <p

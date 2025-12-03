@@ -7,6 +7,7 @@ import { Input } from '@/components/CustomerForm/Input'
 import { FormContainer } from '@/components/CustomerForm/FormContainer'
 import { resetPassword } from '../actions/resetPassword'
 import { Response } from '../../create-account/actions/create'
+import { Link } from '@payloadcms/ui'
 
 export default function ResetPasswordForm({ token }: { token: string }): ReactElement {
   const [loading, setLoading] = useState(false)
@@ -41,12 +42,19 @@ export default function ResetPasswordForm({ token }: { token: string }): ReactEl
 
   return (
     <FormContainer heading="Reset your password">
-      <div className="w-full mx-auto sm:max-w-sm">
+      <div className="w-full ">
         <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
           <Input label="Password" name="password" type="password" />
           <Input label="Confirm password" name="confirmPassword" type="password" />
           {error && <div className="text-red-500">{error}</div>}
           <SubmitButton loading={loading} text="Reset Password" />
+          <div className="my-4">
+            <p className="text-sm text-gray-600">
+              <Link href="/login" className="text-emerald-950 hover:underline">
+                Back to login page
+              </Link>
+            </p>
+          </div>
         </form>
       </div>
     </FormContainer>

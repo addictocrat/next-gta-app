@@ -24,7 +24,7 @@
   "dependencies": {
     "@payloadcms/admin-bar": "3.62.1",
     "@payloadcms/db-mongodb": "3.62.1",
-    "@payloadcms/email-nodemailer": "^3.62.1",
+    "@payloadcms/email-nodemailer": "3.62.1",
     "@payloadcms/live-preview-react": "3.62.1",
     "@payloadcms/next": "3.62.1",
     "@payloadcms/payload-cloud": "3.62.1",
@@ -34,8 +34,10 @@
     "@payloadcms/plugin-search": "3.62.1",
     "@payloadcms/plugin-seo": "3.62.1",
     "@payloadcms/richtext-lexical": "3.62.1",
+    "@payloadcms/storage-s3": "^3.62.1",
     "@payloadcms/ui": "3.62.1",
     "@radix-ui/react-checkbox": "^1.0.4",
+    "@radix-ui/react-dropdown-menu": "^2.1.16",
     "@radix-ui/react-label": "^2.0.2",
     "@radix-ui/react-select": "^2.0.0",
     "@radix-ui/react-slot": "^1.0.2",
@@ -57,6 +59,9 @@
     "sharp": "0.34.2",
     "tailwind-merge": "^2.3.0",
     "tailwindcss-animate": "^1.0.7"
+  },
+  "overrides": {
+    "@payloadcms/email-nodemailer": "3.62.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.2.0",

@@ -67,6 +67,9 @@ export async function login({ email, password }: LoginParams): Promise<Response>
     }
   } catch (e) {
     console.log(e)
-    return { success: false, error: 'Something went wrong' }
+    return {
+      success: false,
+      error: 'The email or password provided is incorrect. Please try again.',
+    }
   }
 }

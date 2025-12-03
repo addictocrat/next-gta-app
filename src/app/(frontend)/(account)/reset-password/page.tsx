@@ -20,7 +20,7 @@ export default async function Page({
 
   if (token) {
     return (
-      <div className={`h-[100vh] w-full mx-auto sm:max-w-sm `}>
+      <div className={`h-100vh w-full mx-4 md:mx-0`}>
         <div className={`flex justify-center items-center`}>
           {message && (
             <p className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">

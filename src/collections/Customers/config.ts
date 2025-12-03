@@ -17,13 +17,32 @@ export const Customers: CollectionConfig = {
         return `Hey ${args?.user.username}, reset your password here`
       },
       generateEmailHTML(args) {
-        return `<div><h1>Hey ${args?.user.username}, reset your password by clicking <a href='${process.env.NEXT_PUBLIC_SERVER_URL}/reset-password?token=${args?.token}'>here</a> if this wasn't you, ignore this e-mail</h1></div>`
+        return `
+  <div style="font-family: Arial, sans-serif; color: #333; text-align: center; padding: 40px;">
+    <h1 style="color: #111;">Hi ${args?.user.username},</h1>
+    <p style="font-size: 16px; line-height: 1.5;">
+      We received a request to reset your password. Click the button below to create a new one.
+      If you didn’t request a password reset, just ignore this email — your account is safe.
+    </p>
+    <a 
+      href="${process.env.NEXT_PUBLIC_SERVER_URL}/reset-password?token=${args?.token}" 
+      style="display: inline-block; margin: 20px 0; padding: 12px 25px; background-color: #111; color: #fff; text-decoration: none; border-radius: 5px; font-weight: bold;"
+    >
+      Reset Password
+    </a>
+    <p style="font-size: 12px; color: #777;">If the button doesn't work, copy and paste the link below into your browser:</p>
+    <p style="font-size: 12px; color: #777;">${process.env.NEXT_PUBLIC_SERVER_URL}/reset-password?token=${args?.token}</p>
+    <div style="margin-top: 40px;">
+      <img src="https://pub-0b6a4679ccf84861ad706fa8b4237f22.r2.dev/gtalyticslogo.svg" alt="Logo" style="width: 120px; filter: brightness(0);"/>
+    </div>
+  </div>
+  `
       },
     },
 
     cookies: {
-      secure: true,
-      sameSite: 'None',
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
       domain: process.env.COOKIE_DOMAIN,
     },
     loginWithUsername: {

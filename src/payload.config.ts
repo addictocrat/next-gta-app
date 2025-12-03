@@ -7,6 +7,8 @@ import path from 'path'
 import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
+import { s3Storage } from '@payloadcms/storage-s3'
+
 import { Categories } from './collections/Categories'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
@@ -61,9 +63,23 @@ export default buildConfig({
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
+  // email: nodemailerAdapter({
+  //   defaultFromAddress: '<Gtalytics> destek@arkeomarket.com',
+  //   // defaultFromAddress: 'no-reply@gtalytics.com',
+  //   defaultFromName: 'gtalytics',
+  //   transportOptions: {
+  //     host: process.env.SMTP_HOST,
+  //     port: Number(process.env.SMTP_PORT),
+  //     secure: Number(process.env.SMTP_PORT) === 465,
+  //     auth: {
+  //       user: process.env.SMTP_USER,
+  //       pass: process.env.SMTP_PASS,
+  //     },
+  //   },
+  // }),
   email: nodemailerAdapter({
-    defaultFromAddress: 'no-reply@gtalytics.com',
-    defaultFromName: 'gtalytics',
+    defaultFromAddress: 'destek@arkeomarket.com',
+    defaultFromName: 'Gtalytics',
     transportOptions: {
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT),
@@ -82,6 +98,22 @@ export default buildConfig({
   globals: [Header, Footer],
   plugins: [
     ...plugins,
+    s3Storage({
+      collections: {
+        media: true,
+      },
+      bucket: process.env.R2_BUCKET!,
+      config: {
+        // <-- note: `config` here
+        credentials: {
+          accessKeyId: process.env.R2_ACCESS_KEY!,
+          secretAccessKey: process.env.R2_SECRET_KEY!,
+        },
+        region: 'auto', // for R2, use "auto" per Cloudflare docs :contentReference[oaicite:1]{index=1}
+        endpoint: process.env.R2_ENDPOINT!, // full S3 endpoint
+        forcePathStyle: true,
+      },
+    }),
     // storage-adapter-placeholder
   ],
   secret: process.env.PAYLOAD_SECRET,

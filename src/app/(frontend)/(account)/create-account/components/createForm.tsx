@@ -105,7 +105,7 @@ export default function CreateForm(): ReactElement {
         {error && <p className="text-red-500">{error}</p>}
         <SubmitButton loading={isLoading} text={'Create Account'} />
 
-        <div className="mt-4">
+        <div className="my-4">
           <p className="text-sm text-gray-600">
             Already have an account?{' '}
             <Link href="/login" className="text-emerald-950 hover:underline">

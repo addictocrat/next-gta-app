@@ -6,6 +6,7 @@ import SubmitButton from '@/components/CustomerForm/SubmitButton'
 import { Input } from '@/components/CustomerForm/Input'
 import { FormContainer } from '@/components/CustomerForm/FormContainer'
 import { ForgotPassword } from '../actions/forgotPassword'
+import { Link } from '@payloadcms/ui'
 import { Response } from '../../create-account/actions/create'
 
 export default function ForgotPasswordForm(): React.ReactElement {
@@ -33,11 +34,22 @@ export default function ForgotPasswordForm(): React.ReactElement {
   }
   return (
     <FormContainer heading="Forgot Password?">
-      <div className={`w-full mx-auto sm:max-w-sm`}>
+      <div className={`flex flex-col gap-4`}>
         <form onSubmit={handleSubmit} className={`flex flex-col gap-4`}>
-          <Input label="Email" name="email" type="email" />
+          <p>
+            Enter an email address associated with your account and we&apos;ll send you a link to
+            reset your password.
+          </p>
+          <Input label="Email Address" name="email" type="email" />
           {error && <div className="text-red-400">{error}</div>}
           <SubmitButton text="Send Reset Email" loading={loading} />
+          <div className="my-4">
+            <p className="text-sm text-gray-600">
+              <Link href="/login" className="text-emerald-950 hover:underline">
+                Back to login page
+              </Link>
+            </p>
+          </div>
         </form>
       </div>
     </FormContainer>

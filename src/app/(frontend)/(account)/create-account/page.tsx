@@ -10,7 +10,7 @@ export default async function Page(): Promise<React.ReactElement> {
   }
 
   return (
-    <div className="mt-4 h-100vh">
+    <div className="mt-4 h-100vh mx-4 md:mx-0">
       <CreateForm />
     </div>
   )
