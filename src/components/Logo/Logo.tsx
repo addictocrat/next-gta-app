@@ -16,14 +16,15 @@ export const Logo = (props: Props) => {
   return (
     /* eslint-disable @next/next/no-img-element */
     <img
-      alt="Payload Logo"
+      alt="Gtalytics Logo"
       width={193}
       height={34}
       loading={loading}
       fetchPriority={priority}
       decoding="async"
-      className={clsx('max-w-[9.375rem] w-full h-[34px]', className)}
-      src="https://pub-0b6a4679ccf84861ad706fa8b4237f22.r2.dev/gtalyticslogo.svg"
+      className={clsx('max-w-[9.375rem] w-full h-[32px]', className)}
+      // src="/gtalyticslogo.svg"
+      src="/vilogo.svg"
     />
   )
 }

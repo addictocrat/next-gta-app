@@ -22,9 +22,13 @@ export const HighImpactHero: React.FC<Page['hero']> = ({ links, media, richText 
     >
       <div className="container mb-8 z-10 relative flex items-center justify-center">
         <div className="max-w-[36.5rem] md:text-center">
+          <h1 className="text-[62px] mb-6 font-bold italic leading-tight tracking-tighter ">
+            gtagraphs
+          </h1>
           {richText && (
-            <RichText className="mb-6 font-montserrat " data={richText} enableGutter={false} />
+            <RichText className="mb-6 leading-tight white " data={richText} enableGutter={false} />
           )}
+          {/* <div className="w-[600px] rounded-md bg-white h-[100px]  "></div> */}
           {Array.isArray(links) && links.length > 0 && (
             <ul className="flex md:justify-center gap-4">
               {links.map(({ link }, i) => {

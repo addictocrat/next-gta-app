@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 
 import { Montserrat, Red_Hat_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 
 const redHatDisplay = Red_Hat_Display({
   subsets: ['latin'],
@@ -10,6 +11,32 @@ const redHatDisplay = Red_Hat_Display({
 const montserrat = Montserrat({
   subsets: ['latin'],
   variable: '--font-montserrat',
+})
+
+const neueMontreal = localFont({
+  src: [
+    {
+      path: './next/font/local/NeueMontreal-Regular.otf',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './next/font/local/NeueMontreal-Italic.otf',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: './next/font/local/NeueMontreal-Bold.otf',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: './next/font/local/NeueMontreal-BoldItalic.otf',
+      weight: '700',
+      style: 'italic',
+    },
+  ],
+  variable: '--font-neue-montreal',
 })
 
 import { cn } from '@/utilities/ui'
@@ -36,7 +63,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html
-      className={cn(redHatDisplay.variable, GeistMono.variable, montserrat.variable)}
+      className={cn(
+        neueMontreal.variable,
+        redHatDisplay.variable,
+        GeistMono.variable,
+        montserrat.variable,
+      )}
       lang="en"
       suppressHydrationWarning
     >

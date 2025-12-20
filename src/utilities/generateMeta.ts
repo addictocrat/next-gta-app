@@ -27,8 +27,8 @@ export const generateMeta = async (args: {
   const ogImage = getImageURL(doc?.meta?.image)
 
   const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Gtalytics'
-    : 'Gtalytics | GTA 6 News & Updates'
+    ? doc?.meta?.title + ' | Gtagraphs'
+    : 'Gtagraphs | GTA 6 News & Community Insights'
 
   return {
     description: doc?.meta?.description,

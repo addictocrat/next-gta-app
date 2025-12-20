@@ -24,6 +24,8 @@ import { Customers } from './collections/Customers/config'
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+const isEmailEnabled = !!(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS)
+
 export default buildConfig({
   admin: {
     components: {
@@ -77,19 +79,21 @@ export default buildConfig({
   //     },
   //   },
   // }),
-  email: nodemailerAdapter({
-    defaultFromAddress: 'destek@arkeomarket.com',
-    defaultFromName: 'Gtalytics',
-    transportOptions: {
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT),
-      secure: Number(process.env.SMTP_PORT) === 465,
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-    },
-  }),
+  email: isEmailEnabled
+    ? nodemailerAdapter({
+        defaultFromAddress: 'destek@arkeomarket.com',
+        defaultFromName: 'Gtagraphs',
+        transportOptions: {
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT),
+          secure: Number(process.env.SMTP_PORT) === 465,
+          auth: {
+            user: process.env.SMTP_USER,
+            pass: process.env.SMTP_PASS,
+          },
+        },
+      })
+    : undefined,
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || '',
   }),

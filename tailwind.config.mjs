@@ -95,7 +95,7 @@ const config = {
       },
       fontFamily: {
         mono: ['var(--font-geist-mono)'],
-        sans: ['var(--font-red-hat-display)'],
+        sans: ['var(--font-neue-montreal)'],
       },
       keyframes: {
         'accordion-down': {

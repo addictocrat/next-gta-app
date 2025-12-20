@@ -63,9 +63,10 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({ data, user }) => {
           </DropdownMenuContent>
         </DropdownMenu>
       ) : (
-        <Link href="/login" className="text-white">
-          Login
-        </Link>
+        // <Link href="/login" className="text-white">
+        //   Login
+        // </Link>
+        <></>
       )}
     </nav>
   )

@@ -15,7 +15,7 @@ import { Page, Post } from '@/payload-types'
 import { getServerSideURL } from '@/utilities/getURL'
 
 const generateTitle: GenerateTitle<Post | Page> = ({ doc }) => {
-  return doc?.title ? `${doc.title} | Gtalytics` : 'Gtalytics | GTA 6 News & Updates'
+  return doc?.title ? `${doc.title} | Gtagraphs` : 'Gtagraphs | GTA 6 News & Community Insights'
 }
 
 const generateURL: GenerateURL<Post | Page> = ({ doc }) => {
